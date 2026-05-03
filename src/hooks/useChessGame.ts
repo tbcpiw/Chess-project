@@ -153,7 +153,7 @@ export const useChessGame = (gameMode: GameMode = 'PvP') => {
         from: selectedSquare, 
         to: square, 
         piece: movingPiece || undefined,
-        enPassant: isEnPassant 
+        enPassant: isEnPassant || undefined
       };
       
       const newBoard = makeMove(board, move);
