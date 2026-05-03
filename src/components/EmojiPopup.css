@@ -1,0 +1,45 @@
+.emoji-popup-display {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2000;
+  animation: popup-rise 2s ease-out forwards;
+}
+
+.emoji-large {
+  font-size: 64px;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  animation: emoji-bounce 0.6s ease-out;
+}
+
+@keyframes popup-rise {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(1.2);
+  }
+}
+
+@keyframes emoji-bounce {
+  0% {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}

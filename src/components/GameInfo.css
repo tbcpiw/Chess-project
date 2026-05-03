@@ -1,0 +1,420 @@
+/* filepath: src/components/GameInfo.css */
+.game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 25px;
+  background: rgba(15, 17, 26, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+  min-width: 320px;
+  box-shadow: 0 8px 32px rgba(0, 255, 255, 0.1), inset 0 0 10px rgba(0, 255, 255, 0.05);
+  font-family: 'Rajdhani', sans-serif;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.game-info::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+body.light .game-info {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 102, 204, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 102, 204, 0.15);
+}
+
+.status {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  padding: 15px;
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #0ff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Orbitron', sans-serif;
+  box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+body.light .status {
+  background: rgba(0, 102, 204, 0.05);
+  border-color: rgba(0, 102, 204, 0.3);
+  color: #0066cc;
+}
+
+.status-with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.status-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.check-alert {
+  color: #ff0055;
+  text-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+  animation: danger-text 1.5s infinite;
+}
+
+@keyframes danger-text {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; text-shadow: 0 0 20px rgba(255, 0, 85, 0.8); }
+  100% { opacity: 0.8; }
+}
+
+.status.robot-win {
+  background: rgba(255, 0, 85, 0.1) !important;
+  color: #ff0055 !important;
+  border-color: #ff0055 !important;
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.3), inset 0 0 10px rgba(255, 0, 85, 0.2) !important;
+  animation: pulse-danger 2s infinite;
+}
+
+.status.player-win {
+  background: rgba(0, 255, 170, 0.1) !important;
+  color: #00ffaa !important;
+  border-color: #00ffaa !important;
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.3), inset 0 0 10px rgba(0, 255, 170, 0.2) !important;
+  animation: pulse-success 2s infinite;
+}
+
+@keyframes pulse-danger {
+  0% { box-shadow: 0 0 15px rgba(255, 0, 85, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(255, 0, 85, 0.6); }
+  100% { box-shadow: 0 0 15px rgba(255, 0, 85, 0.3); }
+}
+
+@keyframes pulse-success {
+  0% { box-shadow: 0 0 15px rgba(0, 255, 170, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(0, 255, 170, 0.6); }
+  100% { box-shadow: 0 0 15px rgba(0, 255, 170, 0.3); }
+}
+
+.mode-selector {
+  display: flex;
+  gap: 10px;
+}
+
+.mode-selector button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  background: rgba(0, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.2s ease;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.mode-selector button:hover {
+  background: rgba(0, 255, 255, 0.1);
+  color: #0ff;
+}
+
+.mode-selector button.active {
+  background: rgba(0, 255, 255, 0.2);
+  color: #0ff;
+  border-color: #0ff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+body.light .mode-selector button {
+  border-color: rgba(0, 102, 204, 0.2);
+  color: rgba(0, 0, 0, 0.6);
+}
+body.light .mode-selector button:hover {
+  background: rgba(0, 102, 204, 0.1);
+  color: #0066cc;
+}
+.game-timers-container {
+  display: flex;
+  gap: 15px;
+}
+
+.player-timer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+
+.player-timer.active-timer {
+  background: rgba(0, 255, 255, 0.1);
+  border-color: #0ff;
+  opacity: 1;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.player-timer.active-timer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: #0ff;
+  box-shadow: 0 0 10px #0ff;
+}
+
+body.light .player-timer {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(0, 102, 204, 0.2);
+}
+
+body.light .player-timer.active-timer {
+  background: rgba(0, 102, 204, 0.1);
+  border-color: #0066cc;
+  box-shadow: 0 0 15px rgba(0, 102, 204, 0.2);
+}
+
+body.light .player-timer.active-timer::before {
+  background: #0066cc;
+  box-shadow: 0 0 10px #0066cc;
+}
+
+.timer-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.active-timer .timer-label {
+  color: #0ff;
+}
+
+body.light .active-timer .timer-label {
+  color: #0066cc;
+}
+
+.timer-value {
+  font-size: 28px;
+  color: #fff;
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+}
+
+.active-timer .timer-value {
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+body.light .timer-value {
+  color: #333;
+}
+
+body.light .active-timer .timer-value {
+  text-shadow: none;
+}
+
+.captured-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.captured, .move-history {
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.captured::before, .move-history::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: #0ff;
+  opacity: 0.5;
+}
+
+body.light .captured, body.light .move-history {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(0, 102, 204, 0.2);
+}
+body.light .captured::before, body.light .move-history::before {
+  background: #0066cc;
+}
+
+.captured .label, .move-history .label {
+  font-size: 14px;
+  color: #0ff;
+  display: block;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+body.light .captured .label, body.light .move-history .label {
+  color: #0066cc;
+}
+
+.captured .pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 28px;
+  align-items: center;
+}
+
+.captured-piece {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  text-align: center;
+  line-height: 26px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.captured-piece-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.captured-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0ff;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+body.light .captured-count {
+  color: #0066cc;
+}
+
+.white-captured .captured-piece {
+  background: rgba(255, 255, 255, 0.8);
+  color: #000;
+  border-color: #fff;
+}
+
+.black-captured .captured-piece {
+  background: rgba(0, 0, 0, 0.8);
+  color: #0ff;
+  border-color: #0ff;
+}
+
+body.light .black-captured .captured-piece {
+  border-color: #000;
+  color: #fff;
+}
+
+.score {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  margin-left: 8px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+body.light .score {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.move-history .moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.move {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 4px;
+  font-size: 14px;
+  color: #fff;
+  font-family: 'Orbitron', monospace;
+}
+
+body.light .move {
+  background: rgba(0, 102, 204, 0.1);
+  border-color: rgba(0, 102, 204, 0.3);
+  color: #333;
+}
+
+.reset-btn {
+  padding: 16px;
+  border: 1px solid #ff0055;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  background: rgba(255, 0, 85, 0.1);
+  color: #ff0055;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Orbitron', sans-serif;
+  margin-top: 10px;
+}
+
+.reset-btn:hover {
+  background: rgba(255, 0, 85, 0.3);
+  box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .game-info {
+    min-width: 100%;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 600px) {
+  .game-info {
+    padding: 20px;
+    gap: 15px;
+  }
+  
+  .status {
+    font-size: 20px;
+    padding: 12px;
+  }
+  
+  .mode-selector button {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .reset-btn {
+    padding: 12px;
+    font-size: 16px;
+  }
+}

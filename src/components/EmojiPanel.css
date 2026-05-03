@@ -1,0 +1,113 @@
+.emoji-panel-container {
+  position: relative;
+}
+
+.emoji-send-btn {
+  background: rgba(0, 255, 255, 0.1);
+  color: #0ff;
+  border: 1px solid rgba(0, 255, 255, 0.4);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 140px;
+
+  &:hover {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .emoji-send-btn {
+    background: rgba(0, 102, 204, 0.1);
+    color: #0066cc;
+    border-color: rgba(0, 102, 204, 0.4);
+
+    &:hover {
+      background: rgba(0, 102, 204, 0.2);
+      box-shadow: 0 0 10px rgba(0, 102, 204, 0.3);
+    }
+  }
+}
+
+.emoji-popup {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 2px solid #333;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid white;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background: #1e1e1e;
+    border-color: #666;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+    &::after {
+      border-top-color: #1e1e1e;
+    }
+  }
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  min-width: 160px;
+}
+
+.emoji-btn {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 24px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f0f0f0;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    border-color: #444;
+
+    &:hover {
+      background: #333;
+    }
+  }
+}

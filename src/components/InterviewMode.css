@@ -1,0 +1,743 @@
+/* filepath: src/components/InterviewMode.css */
+.interview-mode-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+.interview-mode-modal {
+  background: #1a1a1a;
+  border-radius: 16px;
+  width: 95%;
+  max-width: 1000px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.3s ease;
+}
+
+body.light .interview-mode-modal {
+  background: #fff;
+  color: #333;
+}
+
+body.dark .interview-mode-modal {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.interview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid #333;
+  transition: border-color 0.3s ease;
+}
+
+body.light .interview-header {
+  border-bottom-color: #ddd;
+}
+
+body.dark .interview-header {
+  border-bottom-color: #333;
+}
+
+.interview-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+body.light .interview-header h2 {
+  color: #333;
+}
+
+body.dark .interview-header h2 {
+  color: #fff;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #333;
+  color: #fff;
+}
+
+.intro-section {
+  padding: 32px;
+  text-align: center;
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: #fff;
+}
+
+.intro-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.intro-section p {
+  margin: 0 0 24px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.9;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.features span {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filters-section {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  border-bottom: 1px solid #333;
+  flex-wrap: wrap;
+  transition: border-color 0.3s ease;
+}
+
+body.light .filters-section {
+  border-bottom-color: #ddd;
+}
+
+body.dark .filters-section {
+  border-bottom-color: #333;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+}
+
+.filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+body.light .filter-group label {
+  color: #333;
+}
+
+body.dark .filter-group label {
+  color: #fff;
+}
+
+.filter-group select {
+  padding: 8px 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #2d2d2d;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+body.light .filter-group select {
+  background: #fff;
+  border-color: #ddd;
+  color: #333;
+}
+
+body.dark .filter-group select {
+  background: #2d2d2d;
+  border-color: #555;
+  color: #fff;
+}
+
+.filter-group select:focus {
+  outline: none;
+  border-color: #7b61ff;
+}
+
+.questions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+  padding: 24px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.question-card {
+  background: #252525;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+body.light .question-card {
+  background: #f8f8f8;
+  border-color: #ddd;
+}
+
+body.dark .question-card {
+  background: #252525;
+  border-color: #333;
+}
+
+.question-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  border-color: #7b61ff;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.company-logo {
+  flex: 1;
+}
+
+.company-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  display: block;
+  margin-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+body.light .company-name {
+  color: #333;
+}
+
+body.dark .company-name {
+  color: #fff;
+}
+
+.position {
+  font-size: 14px;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+body.light .position {
+  color: #666;
+}
+
+body.dark .position {
+  color: #888;
+}
+
+.card-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.category-badge,
+.difficulty-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.card-content {
+  margin-bottom: 16px;
+}
+
+.question-preview {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ccc;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+body.light .question-preview {
+  color: #666;
+}
+
+body.dark .question-preview {
+  color: #ccc;
+}
+
+.puzzle-preview {
+  font-size: 13px;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+body.light .puzzle-preview {
+  color: #666;
+}
+
+body.dark .puzzle-preview {
+  color: #888;
+}
+
+.puzzle-label {
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.time-limit {
+  font-size: 14px;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+body.light .time-limit {
+  color: #666;
+}
+
+body.dark .time-limit {
+  color: #888;
+}
+
+.start-btn {
+  padding: 8px 16px;
+  background: #7b61ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.start-btn:hover {
+  background: #6a50e6;
+  transform: translateY(-2px);
+}
+
+.no-questions {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+  font-size: 16px;
+}
+
+/* Interview Details Modal */
+.interview-details-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  backdrop-filter: blur(8px);
+}
+
+.interview-details-modal {
+  background: #1a1a1a;
+  border-radius: 16px;
+  width: 95%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.3s ease;
+}
+
+body.light .interview-details-modal {
+  background: #fff;
+  color: #333;
+}
+
+body.dark .interview-details-modal {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid #333;
+  transition: border-color 0.3s ease;
+}
+
+body.light .details-header {
+  border-bottom-color: #ddd;
+}
+
+body.dark .details-header {
+  border-bottom-color: #333;
+}
+
+.details-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+body.light .details-header h2 {
+  color: #333;
+}
+
+body.dark .details-header h2 {
+  color: #fff;
+}
+
+.company-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background: #252525;
+  transition: background-color 0.3s ease;
+}
+
+body.light .company-header {
+  background: #f8f8f8;
+}
+
+body.dark .company-header {
+  background: #252525;
+}
+
+.company-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+body.light .company-info h3 {
+  color: #333;
+}
+
+body.dark .company-info h3 {
+  color: #fff;
+}
+
+.company-info p {
+  margin: 0;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+body.light .company-info p {
+  color: #666;
+}
+
+body.dark .company-info p {
+  color: #888;
+}
+
+.question-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.question-meta .category,
+.question-meta .difficulty,
+.question-meta .time {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.question-section,
+.chess-puzzle-section,
+.interview-tips {
+  padding: 24px;
+}
+
+.question-section h4,
+.chess-puzzle-section h4,
+.interview-tips h4 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+body.light .question-section h4,
+body.light .chess-puzzle-section h4,
+body.light .interview-tips h4 {
+  color: #333;
+}
+
+body.dark .question-section h4,
+body.dark .chess-puzzle-section h4,
+body.dark .interview-tips h4 {
+  color: #fff;
+}
+
+.question-box,
+.puzzle-box {
+  background: #252525;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  transition: background-color 0.3s ease;
+}
+
+body.light .question-box,
+body.light .puzzle-box {
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+}
+
+body.dark .question-box,
+body.dark .puzzle-box {
+  background: #252525;
+}
+
+.question-box p,
+.puzzle-box p {
+  margin: 0;
+  line-height: 1.6;
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+body.light .question-box p,
+body.light .puzzle-box p {
+  color: #666;
+}
+
+body.dark .question-box p,
+body.dark .puzzle-box p {
+  color: #ccc;
+}
+
+.puzzle-hints,
+.puzzle-solution {
+  margin-top: 16px;
+}
+
+.puzzle-hints summary,
+.puzzle-solution summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #7b61ff;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+body.light .puzzle-hints summary,
+body.light .puzzle-solution summary {
+  color: #7b61ff;
+}
+
+body.dark .puzzle-hints summary,
+body.dark .puzzle-solution summary {
+  color: #7b61ff;
+}
+
+.interview-tips ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+body.light .interview-tips ul {
+  color: #666;
+}
+
+body.dark .interview-tips ul {
+  color: #ccc;
+}
+
+.interview-tips li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  border-top: 1px solid #333;
+  transition: border-color 0.3s ease;
+}
+
+body.light .action-buttons {
+  border-top-color: #ddd;
+}
+
+body.dark .action-buttons {
+  border-top-color: #333;
+}
+
+.start-interview-btn {
+  flex: 1;
+  padding: 16px;
+  background: linear-gradient(135deg, #7b61ff, #9d4edd);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.start-interview-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(123, 97, 255, 0.3);
+}
+
+.back-btn {
+  padding: 16px 24px;
+  background: #555;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #666;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .interview-mode-modal {
+    width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .intro-section {
+    padding: 24px 16px;
+  }
+  
+  .intro-section h3 {
+    font-size: 20px;
+  }
+  
+  .features {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .filters-section {
+    padding: 16px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .filter-group {
+    min-width: auto;
+  }
+  
+  .questions-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .card-badges {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  
+  .card-footer {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .start-btn {
+    width: 100%;
+  }
+  
+  .interview-details-modal {
+    width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  
+  .company-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .question-meta {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    padding: 16px;
+  }
+}
