@@ -44,16 +44,22 @@ class WebSocketService {
   private messageHandlers: Map<string, (data: any) => void> = new Map();
   private currentGameId: string | null = null;
 
-  connect(url: string = 'ws://localhost:8080') {
+
+  connect(url?: string) {
+    const defaultUrl = window.location.hostname === 'localhost'
+      ? 'ws://localhost:8080'
+      : `wss://${window.location.host}`;
+    
+    const wsUrl = url || defaultUrl;
+    
     try {
-      this.ws = new WebSocket(url);
+      this.ws = new WebSocket(wsUrl);
       this.setupEventListeners();
     } catch (error) {
       console.error('WebSocket connection failed:', error);
       this.handleReconnect();
     }
   }
-
   private setupEventListeners() {
     if (!this.ws) return;
 
