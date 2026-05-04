@@ -4,7 +4,6 @@ import ChessBoard from './components/ChessBoard';
 import GameInfo from './components/GameInfo';
 import MultiplayerLobby from './components/MultiplayerLobby';
 import AICoach from './components/AICoach';
-import PremiumStore from './components/PremiumStore';
 import EmojiPanel from './components/EmojiPanel';
 import EmojiContainer, { type EmojiContainerHandle } from './components/EmojiContainer';
 import { useChessGame } from './hooks/useChessGame';
@@ -24,8 +23,7 @@ function App() {
   // New feature states
   const [showMultiplayer, setShowMultiplayer] = useState(false);
   const [showAICoach, setShowAICoach] = useState(false);
-  const [showPremiumStore, setShowPremiumStore] = useState(false);
-  const [isPremium, setIsPremium] = useState(false);
+  const [isPremium, setIsPremium] = useState(true);
 
   // Setup emoji event listeners for multiplayer and ensure gameId is set
   useEffect(() => {
@@ -73,17 +71,33 @@ function App() {
   useEffect(() => {
     if (gameMode !== 'PvE' || game.currentTurn !== 'b' || game.gameStatus !== 'playing') return;
 
-    // Randomly send emoji during AI turn (30% chance)
+    // Send emoji during AI turn (50% chance)
     const timer = setTimeout(() => {
-      if (Math.random() < 0.3 && emojiContainerRef.current) {
-        const randomEmojis = ['😏', '🤔', '😎', '🔥'];
+      if (Math.random() < 0.5 && emojiContainerRef.current) {
+        const randomEmojis = ['😏', '🤔', '😎', '🔥', '👀', '💪', '🧠', '⚡', '🎯', '😼'];
         const randomEmoji = randomEmojis[Math.floor(Math.random() * randomEmojis.length)];
         emojiContainerRef.current.displayEmoji(randomEmoji);
       }
-    }, 2000);
+    }, 1000);
 
     return () => clearTimeout(timer);
   }, [game.currentTurn, gameMode, game.gameStatus]);
+
+  // AI sends taunt/encourage emoji when user's turn starts sometimes
+  useEffect(() => {
+    if (gameMode !== 'PvE' || game.currentTurn !== 'w' || game.gameStatus !== 'playing' || game.moves.length === 0) return;
+
+    // Send emoji when user turn starts (40% chance)
+    const timer = setTimeout(() => {
+      if (Math.random() < 0.4 && emojiContainerRef.current) {
+        const randomEmojis = ['⌛', '🤨', '🙃', '🎲', '👋', '🤝', '🏆', '🎮'];
+        const randomEmoji = randomEmojis[Math.floor(Math.random() * randomEmojis.length)];
+        emojiContainerRef.current.displayEmoji(randomEmoji);
+      }
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, [game.currentTurn, gameMode, game.gameStatus, game.moves.length]);
 
   return (
     <div className="app">
@@ -94,19 +108,9 @@ function App() {
             {UI_ICONS.multiplayer && <img src={UI_ICONS.multiplayer} className="btn-icon" alt="" />}
             <span>Multiplayer</span>
           </button>
-          <button className="header-btn" onClick={() => {
-            if (isPremium) {
-              setShowAICoach(true);
-            } else {
-              setShowPremiumStore(true);
-            }
-          }}>
+          <button className="header-btn" onClick={() => setShowAICoach(true)}>
             {UI_ICONS.aiCoach && <img src={UI_ICONS.aiCoach} className="btn-icon" alt="" />}
-            <span>{isPremium ? 'AI Coach' : 'Go Pro for AI Coach'}</span>
-          </button>
-          <button className="header-btn premium-btn" onClick={() => setShowPremiumStore(true)}>
-            {UI_ICONS.goPro && <img src={UI_ICONS.goPro} className="btn-icon" alt="" />}
-            <span>Go Pro</span>
+            <span>AI Coach</span>
           </button>
           <button className="theme-toggle" onClick={toggleTheme}>
             {theme === 'light' ? (
@@ -187,14 +191,6 @@ function App() {
         playerColor={'w'}
       />
 
-      <PremiumStore
-        isVisible={showPremiumStore}
-        onClose={() => setShowPremiumStore(false)}
-        onPurchase={(planId) => {
-          console.log('Purchased plan:', planId);
-          setIsPremium(true);
-        }}
-      />
     </div>
   );
 }

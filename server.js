@@ -7,6 +7,8 @@ import { v4 as uuidv4 } from 'uuid';
 
 const app = express();
 const server = http.createServer(app);
+const PORT = process.env.PORT || 3000
+app.listen(PORT)
 
 // Middleware
 app.use(cors());
